@@ -56,17 +56,9 @@ Never archive something you can't show is done — that is how work silently dis
 
 ## A status line is a claim — date it, and re-check it before repeating it
 
-A plan's status is the most-read and least-verified line in the whole corpus. It is written once, when the work is
-fresh, and then quietly goes out of date as the code moves on. Nobody re-reads it against reality, because it reads
-like a fact.
-
-On 2026-09-05 an audit of one project's 12 plans found **6 wrong at once**: three claimed work was unfinished that
-was already built and running, one had no status line while three of its items were complete, one said "nothing
-built" next to a 239-line installer, and one claimed a release (`1.2.104`) that has no tag and no GitHub release.
-The cost was not hypothetical — one of them was relayed to the user in a "what's next" survey, and they chose what
-to work on based on it.
-
-**Therefore:**
+A plan's status is the most-read and least-verified line in the corpus. It is written once, when the work is fresh,
+then goes quietly out of date as the code moves on — and nobody re-reads it against reality, because it reads like a
+fact. A wrong one sends the next session to work on something already built, or hides finished work as unbuilt.
 
 - **Every status line carries the date it was last checked against the code**, and names the artefact that backs it
   — a file, an export, a command's output. `_Checked against the code YYYY-MM-DD: src/x.ts exists, `<verify command>`

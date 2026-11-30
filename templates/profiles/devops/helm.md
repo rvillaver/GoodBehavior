@@ -6,9 +6,8 @@ use-when: the project builds or deploys Helm charts; install next to the kuberne
 # Helm: rules for charts and releases, each with its probe
 
 Probes are reads, renders or server-side dry runs unless marked **(pause point)**: those change the cluster and need
-the user's yes first, per `devops.md`. Probes were run with Helm 3.18 against a local Kubernetes 1.35 cluster. Helm 4
-renames a few flags (for example `--atomic` becomes `--rollback-on-failure`); check `helm <command> --help` for your
-version. Point every command at the project's cluster (`KUBECONFIG=files/kubeconfig`, see `kubernetes.md`).
+the user's yes first, per `devops.md`. Helm 4 renames a few flags (for example `--atomic` becomes
+`--rollback-on-failure`); check `helm <command> --help` for your version. Point every command at the project's cluster (`KUBECONFIG=files/kubeconfig`, see `kubernetes.md`).
 
 ## Charts
 

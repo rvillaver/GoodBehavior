@@ -128,7 +128,7 @@ Before any probe, confirm which tenant and subscription you are in, and say it i
   the internet.
 - **rule:** The whole subscription is scanned against a standard, not only the services this guide names
   (baseline: know the whole attack surface).
-  **probe:** Prowler (open source, read-only API calls; tested with 5.44), signed in with az login:
+  **probe:** Prowler (open source, read-only API calls), signed in with az login:
   `prowler azure --az-cli-auth --subscription-ids <subscription-id> --severity critical high --output-formats csv html`,
   and for card data add `--compliance pci_4.0_azure`. Every FAIL is a finding or has a written reason.
 - **rule:** Microsoft Defender for Cloud is on and read (baseline: detection and vulnerability scanning).

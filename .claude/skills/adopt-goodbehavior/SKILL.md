@@ -111,7 +111,8 @@ manifest); you do only the **judgment steps** the script can't.
    {
      "source": "<abs source path>", "target": "<abs target path>",
      "skills":   ["audit-goodbehavior", "roadmap-goodbehavior", "gate-build-goodbehavior",
-                  "verify-goodbehavior", "uatplan-goodbehavior", "learn-goodbehavior", "update-goodbehavior"],
+                  "verify-goodbehavior", "review-goodbehavior", "uatplan-goodbehavior", "learn-goodbehavior",
+                  "update-goodbehavior"],
      "profiles": ["<only the matched profile(s) — never all five>", "<plus matched guides, e.g. devops/baseline>"],
      "hook": true,
      "templates": { "docs/plans/ROADMAP.md": "templates/ROADMAP.md", "...": "per the confirmed planning/memory choices" }

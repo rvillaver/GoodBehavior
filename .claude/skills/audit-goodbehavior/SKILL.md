@@ -25,6 +25,10 @@ conventions, write there), which `/roadmap-goodbehavior` later rolls into a plan
   relayed/inferred (from a sub-agent, a prior summary, a quick grep) and still to confirm. A `⚠` finding is a lead, not a
   fact — never roll it into the roadmap as settled without confirming it firsthand.
 
+> **Audit vs review.** This catalogs what's *missing* across the whole surface, against a reference.
+> `/review-goodbehavior` examines what just *changed*, for defects. Different input, different output — a gap register
+> is not a review, and a clean review says nothing about coverage.
+
 ## Adversarial, multi-lens
 A single read only finds what it was looking for. Pass each area through **independent lenses** and surface where they
 *contradict*, not just what each turns up. Use the lenses listed in the active **profile** — the development set below is
