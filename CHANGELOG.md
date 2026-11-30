@@ -3,6 +3,23 @@
 Every entry here is a unit a downstream project will 3-way-merge via `/update-goodbehavior` — write entries so an
 adopter skimming before an update knows what's coming and why.
 
+## 2026-11-30 — devops guard: a `function` keyword definition no longer hides its body
+
+`function name { ... }` ran unchecked. The guard rewrites a definition into a `{ body; }` group so the body is
+judged where it is defined, but the rewrite required parentheses, so bash's keyword form slipped past it — and a
+segment whose first word was `function` was then treated as nothing to check. Wrapping a command in that form
+skipped the ask, the secret denies and the load-generator rule alike, none of which any answer is meant to lift.
+
+- The rewrite now matches `name() { ... }`, `function name() { ... }` and `function name { ... }`.
+- A segment that still starts with `function` is no longer declared safe: the keyword and the name are dropped and
+  what follows is checked.
+- `test_guard` gains the keyword form beside its parenthesis-form cases — a secret read, a namespace delete, an
+  apply, an instance termination and a load generator. 848 decisions; five of the six new cases fail against the
+  previous file, and the sixth was already covered.
+
+Existing adopters: this is a `guard.py` fix, so the merge brings it in. Until it lands, the keyword form is a hole
+in your copy.
+
 ## 2026-11-27 — /review-goodbehavior: read the change, and don't delete findings
 
 The loop verified behavior and never read the change — `/verify-goodbehavior` says so itself ("not by reading the

@@ -7,16 +7,21 @@ where these lessons are *learned*; this file is where the **generic** form gets 
 
 ## Open
 
-### The devops guard treats a `function` keyword segment as safe
+### The guard's protection boundary excludes the skills and the principles
 
-**P0, confirmed on the current file, not fixed.** In `check_segment_words`, a segment whose binary is the shell
-keyword `function` returns `None` — nothing here needs checking — so every command in that segment is unchecked.
-The parenthesis form of a definition is handled; the keyword form is not. This skips the secret denies and the
-load-generator rule too, both of which the profile states no answer can lift.
+**P1, confirmed on the current file, not fixed.** `PROTECTED_PARTS` lists `/.claude/settings`, `/.claude/hooks/`,
+`/.claude/goodbehavior/` and `/.claude/plugins/`, so an edit to any of those asks. `.claude/skills/` is not in the
+list, and neither is the principles home: `Edit` on a skill, `sed -i` into one, `rm -rf .claude/skills` and an edit
+to `CLAUDE.md` all run with no ask. The agent can weaken or delete the rules that govern it, silently, while the
+profile next to them is protected.
 
-Fix direction: a definition must not short-circuit the segment. Strip the keyword and the wrapper, keep checking
-what remains, so the body is judged where it appears. `test_guard` needs the keyword form beside its existing
-parenthesis-form cases — its decisions all pass today with the hole, which is itself a coverage finding.
+This was introduced when the boundary was narrowed from all of `.claude/` so that memory stays writable. Memory
+should be writable; the skills are not memory.
+
+Fix direction: decide the boundary deliberately rather than by what the narrowing happened to leave behind. The
+skills belong in it. The principles home is a judgment call — adoption merges into a project's own `CLAUDE.md`,
+so protecting it by path may fight normal editing; protecting it only against a shell-level overwrite may be the
+better shape. The done-gate's own `### gate: protect` section has the same gap and should move with it.
 
 ## Promoted into the loop (log)
 
@@ -50,3 +55,5 @@ parenthesis-form cases — its decisions all pass today with the hole, which is 
 
 - [2026-06 → 2026-07 — the install/update thread, the promotion path, and the "report verified state" coverage
   gap](archive/TODO-2026.md) — closed and verified; kept whole, out of the working file.
+- [2026-11 — the devops guard treated a `function` keyword segment as safe](archive/TODO-2026.md) — found by the
+  first `/review-goodbehavior` run, fixed, and covered by `test_guard`; shipped in the 2026-11-30 changelog entry.
