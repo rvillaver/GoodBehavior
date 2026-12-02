@@ -32,8 +32,7 @@ Linting and `--check` runs only read; a real playbook run changes hosts and is a
   `changed_when`, `creates` or `removes` (ansible-lint `no-changed-when`). **(pause point)** in non-prod, run the
   playbook twice; the second recap shows `changed=0`.
 - **rule:** Secrets come from Ansible Vault or a secret-manager lookup, never plain in `group_vars`, and tasks that
-  handle them set `no_log: true` so values don't land in logs. ansible-lint does not catch a missing `no_log`
- .
+  handle them set `no_log: true` so values don't land in logs. ansible-lint does not catch a missing `no_log`.
   **probe:** plain secret values: the on-prem guide's `group_vars`/`host_vars` grep. Tasks using secret variables:
   `grep -rnE '\{\{[^}]*(password|secret|token|key)[^}]*\}\}' <playbook-dir>`; each task listed has `no_log: true`.
 - **rule:** Module names are fully qualified (`ansible.builtin.copy`), and collections and roles are pinned in

@@ -36,8 +36,8 @@ the rest. Gitea Actions uses the same workflow format, so these probes work on `
   prints nothing.
 - **rule:** A new push cancels the older run of the same pull request (`concurrency` with
   `cancel-in-progress: true`). Deploy workflows queue instead of cancelling, so an apply is never cut off halfway.
-  **probe:** `for f in <workflow-dir>/*.y*ml; do printf '%s: %s\n' "$f" "$(yq -r '.concurrency.group // "none"' "$f")"; done`
- ; PR workflows show a group, deploy workflows have `cancel-in-progress: false`.
+  **probe:** `for f in <workflow-dir>/*.y*ml; do printf '%s: %s\n' "$f" "$(yq -r '.concurrency.group // "none"' "$f")"; done`;
+  PR workflows show a group, deploy workflows have `cancel-in-progress: false`.
 - **rule:** Dependencies and build layers are cached (the `setup-*` actions' `cache:`, `actions/cache`, Docker
   layer cache), and workflows run only when relevant files change (`paths:` filters).
   **probe:** `grep -nE 'cache:|actions/cache|cache-from' <workflow-dir>/*.y*ml` and

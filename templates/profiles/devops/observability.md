@@ -177,8 +177,8 @@ expiring a silence, reloading a config (`/-/reload`), deleting series or logs, a
 
 - **rule:** Dashboards and alerts that run a heavy query often use a recording rule instead, so Prometheus doesn't
   redo the same work on every refresh.
-  **probe:** the slow part of queries: `max by (slice) (prometheus_engine_query_duration_seconds{quantile="0.9"})`
- ; `inner_eval` above a second points at a query to move into a recording rule. Dashboard refresh is not
+  **probe:** the slow part of queries: `max by (slice) (prometheus_engine_query_duration_seconds{quantile="0.9"})`;
+  `inner_eval` above a second points at a query to move into a recording rule. Dashboard refresh is not
   faster than the scrape interval.
 - **rule:** Scrapes finish well inside their timeout, so no target goes missing under load.
   **probe:** `scrape_duration_seconds > 5` returns nothing (default timeout 10s); a slow exporter gets a

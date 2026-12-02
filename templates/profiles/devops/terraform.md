@@ -82,8 +82,8 @@ Probes are read-only unless marked **(pause point)**: those need the user's yes 
   lists each `count` over a list; each one is a finding.
 - **rule:** Refactors use `moved` blocks, giving up management uses `removed` blocks, and adopting existing resources
   uses `import` blocks, all in code and reviewed in a plan. Not `terraform state mv`/`rm`/`import` by hand.
-  **probe:** the plan says "has moved to" or "will no longer be managed by Terraform, but will not be destroyed"
- , with `0 to destroy`. `grep -rnE 'terraform (state (mv|rm)|import) ' --include='*.sh' --include='Makefile' --include='*.yaml' --include='*.yml' .`
+  **probe:** the plan says "has moved to" or "will no longer be managed by Terraform, but will not be destroyed",
+  with `0 to destroy`. `grep -rnE 'terraform (state (mv|rm)|import) ' --include='*.sh' --include='Makefile' --include='*.yaml' --include='*.yml' .`
   finds no scripted state surgery.
 - **rule:** Secrets stay out of state. `sensitive = true` only hides a value from the plan output: it is still in the
   state in clear text. Prefer not passing secrets through Terraform at all (the workload reads them from the
