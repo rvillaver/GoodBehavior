@@ -7,7 +7,7 @@ use-when: the project runs workloads on Kubernetes (managed EKS/AKS/GKE/DOKS or 
 
 Every probe is a read, or a **server-side dry run** (`--dry-run=server`): the API server runs admission and validation
 and returns the result, but stores nothing. Probes marked **(pause point)** change something and need the user's yes
-first, per `devops.md`. Probes were run against a local Kubernetes 1.35 cluster.
+first, per `devops.md`.
 
 Probes on add-ons (External Secrets, Kyverno, Gatekeeper, Gateway API, cert-manager, Argo CD, Flux) fail with
 `the server doesn't have a resource type …` when the add-on isn't installed: that is a finding, not a broken probe.

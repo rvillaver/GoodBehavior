@@ -5,7 +5,11 @@ Structure: profiles are well-formed and indexed; skill frontmatter names match t
 artifacts parse; python artifacts compile.
 Drift: the invariant layer (CLAUDE.md core, verify/audit/roadmap skills, the hook, generic
 templates) must not re-acquire dev-only phrasing — the exact regression the profile layer fixed.
-Dev phrasing is allowed only where the development instantiation legitimately lives."""
+Dev phrasing is allowed only where the development instantiation legitimately lives.
+Prose budget: the always-loaded layer stays under a stated ceiling, no skill restates CLAUDE.md,
+and the distributed files carry no provenance narration (when a probe was run, with which version).
+Working set: a working document must not be mostly finished work — the bundle's own archiving rule,
+enforced instead of merely stated."""
 import subprocess
 import json, os, py_compile, re, sys, tempfile
 
@@ -137,6 +141,72 @@ def main():
               f"e.g. {offenders[0][:90]!r}" if offenders else "")
         named = [ln.strip() for ln in read(rel).splitlines() if PROVIDER_CODED.search(ln)]
         check(f"{rel}: provider-neutral", not named, f"e.g. {named[0][:90]!r}" if named else "")
+
+    # prose budget: the always-loaded layer is the scarce resource — CLAUDE.md plus every skill's
+    # description line (bodies load on demand). A ceiling makes growth a decision, not a drift.
+    ALWAYS_LOADED_MAX, SKILL_MAX, SHINGLE = 10_500, 15_000, 12
+    desc_bytes, bodies = 0, {}
+    for d in sorted(os.listdir(skills_dir)):
+        rel = f".claude/skills/{d}/SKILL.md"
+        if not os.path.isfile(os.path.join(ROOT, rel)):
+            continue
+        body = read(rel)
+        bodies[d] = body
+        front = re.search(r"^---\n(.*?)\n---\n", body, re.S)
+        desc = re.search(r"^description:.*?(?=\n[a-z-]+:|\Z)", front.group(1) if front else "", re.S | re.M)
+        desc_bytes += len(desc.group(0).encode()) if desc else 0
+    always = len(read("CLAUDE.md").encode()) + desc_bytes
+    check(f"budget: always-loaded layer <= {ALWAYS_LOADED_MAX} bytes", always <= ALWAYS_LOADED_MAX,
+          f"{always} bytes (CLAUDE.md + skill descriptions) — trim, or raise the ceiling deliberately")
+    over = {d: len(b.encode()) for d, b in bodies.items() if len(b.encode()) > SKILL_MAX}
+    check(f"budget: every skill body <= {SKILL_MAX} bytes", not over, str(over))
+
+    # no restatement: a skill that repeats CLAUDE.md creates a second copy that drifts on the next edit.
+    def shingles(text):
+        words = re.sub(r"[^a-z0-9 ]", " ", re.sub(r"`[^`]*`", " ", text.lower())).split()
+        return {" ".join(words[i:i + SHINGLE]) for i in range(len(words) - SHINGLE + 1)}
+    principles = shingles(read("CLAUDE.md"))
+    for d, body in bodies.items():
+        shared = sorted(shingles(body) & principles)
+        check(f"skill {d}: does not restate CLAUDE.md", not shared,
+              f"{len(shared)} shared {SHINGLE}-word runs, e.g. {shared[0][:70]!r} — point at the principles instead"
+              if shared else "")
+
+    # no provenance narration: a distributed rule states what to check, never when we last checked it.
+    PROVENANCE = re.compile(
+        r"\(tested\b|\btested (?:in|with|against|on)\b|(?:were|was) run (?:in|with|against)\b"
+        r"|\bwe (?:tested|ran|checked)\b|\bas of 20\d\d\b"
+        r"|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b",
+        re.I)
+    narrated = []
+    for base in ("templates", ".claude"):
+        for dirpath, _, filenames in os.walk(os.path.join(ROOT, base)):
+            for fn in filenames:
+                if not fn.endswith(".md"):
+                    continue
+                rel = os.path.relpath(os.path.join(dirpath, fn), ROOT)
+                narrated += [f"{rel}: {ln.strip()[:80]}" for ln in read(rel).splitlines()
+                             if PROVENANCE.search(ln)]
+    check("distributed prose: no provenance narration", not narrated,
+          narrated[0] if narrated else "")
+
+    # working set: "marking done and archiving are one action" (CLAUDE.md). A working document that is mostly
+    # ticked boxes is the failure that rule names, so count them instead of trusting the discipline. An archive is
+    # all-closed by definition; docs/ is gitignored self-dev scratch.
+    CLOSED_MAX = 2 / 3
+    stale = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules", "__pycache__", "archive", "docs")]
+        for fn in sorted(filenames):
+            if not fn.endswith(".md"):
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, fn), ROOT)
+            body = read(rel)
+            closed = len(re.findall(r"^\s*[-*] \[x\]", body, re.M | re.I))
+            total = closed + len(re.findall(r"^\s*[-*] \[ \]", body, re.M))
+            if total >= 5 and closed / total > CLOSED_MAX:
+                stale.append(f"{rel}: {closed}/{total} items closed — archive them and leave a digest line")
+    check("working set: no working document is mostly finished work", not stale, stale[0] if stale else "")
 
     # upward-infection guard: nothing machine-local may flow into the bundle. Promotions must be
     # identity-stripped, generic form (TODO.md's standing rule) — a /Users/... path is the most

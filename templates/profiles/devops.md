@@ -79,17 +79,16 @@ Rank by likely impact, worst first. Never call something "secure"; say which che
 
 ## Code findings
 
-Write each code finding so someone can fix it without re-auditing:
-- **Where:** `file:line` (or the resource address), and the rule or scanner ID that caught it.
-- **What's wrong:** one plain sentence.
-- **What happens if it stays:** a concrete case ("removing one name from `var.users` replaces two IAM users").
-- **Fix:** the exact change, as a short diff or the replacement lines, and what it costs or breaks.
-- **Evidence:** the scanner line or grep output.
-Rank by what happens if it stays, worst first. Copy-paste and style findings go last.
+Each code finding takes the format in `/review-goodbehavior` ("Each finding"): where, what's wrong, what happens if
+it stays, the fix and its cost, the evidence. Here the evidence is the scanner line or grep output, and "where" may
+be a resource address instead of a line. Rank by what happens if it stays, worst first; copy-paste and style
+findings go last.
 
 ## Reviewing a change (a pull request or a diff)
 
-A change gets the same checks as an audit, limited to what it touches, plus what only a change has:
+`/review-goodbehavior` holds the discipline (account for every changed file, the finding format, when a finding may
+be dropped). A change here gets the same checks as an audit, limited to what it touches, plus what only a change
+has:
 1. **The rules that apply:** from the installed guides, pick the rules for the touched file types (Terraform,
    Dockerfile, workflow, script, chart) and check each against the diff.
 2. **Scanners on the change:** run the code scanners on the touched files, and the secret scanner on the commit
@@ -100,7 +99,7 @@ A change gets the same checks as an audit, limited to what it touches, plus what
 4. **Zero trust and secrets:** no new access by network location, no new long-lived key, no secret outside the
    secret manager.
 5. **Report:** the same four parts as an audit (security, performance, cost, code), each with its counts, then the
-   findings in the "Code findings" format.
+   findings in the format above.
 
 ## Audit coverage: security, performance, cost and code
 

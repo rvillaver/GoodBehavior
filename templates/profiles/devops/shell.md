@@ -5,8 +5,7 @@ use-when: the project has shell scripts (deploy, backup, maintenance, glue); ins
 
 # Shell scripts: rules for writing and running them safely, each with its probe
 
-Probes marked "tested" were run with bash 5.3, dash and shellcheck 0.11 on macOS. Running a script that changes
-anything is a change: it needs the user's yes first, per `devops.md`.
+Running a script that changes anything is a change: it needs the user's yes first, per `devops.md`.
 
 ## Before running a script
 
@@ -22,26 +21,25 @@ anything is a change: it needs the user's yes first, per `devops.md`.
 ## Safety
 
 - **rule:** Start bash scripts with `set -euo pipefail` (POSIX `sh`: `set -eu`).
-  **probe:** `head -5 script.sh` shows it. **Note:** `set -e` alone is not enough (tested): a failed
+  **probe:** `head -5 script.sh` shows it. **Note:** `set -e` alone is not enough: a failed
   pipeline (`missing_cmd | sort`) kept going, and a typo in a variable name (`$tagret_dir/old`) silently became
   `/old`. With `rm -rf` in front, that deletes the wrong path. `set -euo pipefail` stopped both.
 - **rule:** Check results by hand where `set -e` doesn't apply: inside a function called from `if`, `&&` or `||`,
-  a failure does not stop the script (tested, even with `set -euo pipefail`).
+  a failure does not stop the script (even with `set -euo pipefail`).
   **probe:** for each function called in a condition, each step that can fail ends in `|| return 1`, or the result
   is checked with `if ! cmd; then ...; fi`.
 - **rule:** Scripts that change things do a dry run by default and need `--apply` to make changes.
-  **probe:** run without `--apply`; it lists what it would change, and a before/after listing shows nothing changed
-  (tested with the template below).
+  **probe:** run without `--apply`; it lists what it would change, and a before/after listing shows nothing changed.
 - **rule:** Check inputs up front and stop with a clear message on stderr and a non-zero exit code.
   **probe:** run with a missing argument, a wrong type and a path that doesn't exist; each exits non-zero with a
-  message that says what was wrong (tested).
+  message that says what was wrong.
 - **rule:** Quote every variable (`"$file"`), and put `--` before paths in `rm`, `mv` and `cp`.
-  **probe:** run on a file name with a space in it (tested: `old one.log` was handled). `shellcheck` reports
-  unquoted variables as SC2086 (tested).
+  **probe:** run on a file name with a space in it (`old one.log` is handled). `shellcheck` reports
+  unquoted variables as SC2086.
 - **rule:** Never delete with a wildcard outside your own temp folder. Use `mktemp -d` and remove it with a `trap`
   on exit. Guard any delete path built from a variable with `${var:?}` so an empty value stops the script.
   **probe:** `grep -n 'rm -' script.sh`: every target is a quoted variable that is checked, or the `mktemp` folder.
-  After a run, the temp folder is gone (tested). **Note:** a cleanup like `cleanup() { rm -rf /tmp/*; }` deletes
+  After a run, the temp folder is gone. **Note:** a cleanup like `cleanup() { rm -rf /tmp/*; }` deletes
   every other program's temp files. Don't copy it.
 - **rule:** Running the script twice is safe: the second run changes nothing it already changed.
   **probe:** run the dry run again after an apply; it reports nothing left to do.
@@ -66,18 +64,19 @@ anything is a change: it needs the user's yes first, per `devops.md`.
 
 - **rule:** `#!/bin/sh` means POSIX only. If the script uses bash features (`[[ ]]`, arrays, `pipefail`), say so
   with `#!/usr/bin/env bash`.
-  **probe:** `dash -n script.sh` catches some bash-only syntax (tested: it caught an array, but not `[[ ]]`).
-  `shellcheck -s sh script.sh` catches both (tested: SC3010 for `[[ ]]`, SC3030 for arrays).
+  **probe:** `dash -n script.sh` catches some bash-only syntax (it catches an array, but not `[[ ]]`).
+  `shellcheck -s sh script.sh` catches both (SC3010 for `[[ ]]`, SC3030 for arrays).
 - **rule:** Check required tools at the start: `command -v jq >/dev/null || die "jq is required"`. List them in the
   header.
   **probe:** read the header and the first checks; every external tool used is listed and checked.
 - **rule:** Lint before committing.
-  **probe:** `bash -n script.sh` exits 0 (tested: it caught a missing `fi`). `shellcheck script.sh` exits 0
-  (tested: the template below passes clean).
+  **probe:** `bash -n script.sh` exits 0 (it catches a missing `fi`). `shellcheck script.sh` exits 0
+  (the template below passes clean).
 
 ## Template
 
-Tested with bash 5.3 and shellcheck (clean): dry run, bad inputs, a file name with a space, `--apply`, temp folder removed on exit.
+The pattern below covers what the rules above ask for: a dry run by default, checked inputs, a file name with a
+space, `--apply` to act, and a temp folder removed on exit.
 
 ```bash
 #!/usr/bin/env bash

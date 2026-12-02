@@ -136,9 +136,11 @@ Works the **NOW** phase of the roadmap, **one item at a time**, to the real defi
 3. **Verify live** (`/verify-goodbehavior`) — exercise the real thing the way its consumer would, per your profile (for a
    dev project: drive the flow through the real UI *and* backend like a user), and capture evidence. Mark the matching
    UAT case `[ ] Pass → ✔`. **A green test alone is not verification.**
-4. **Record learnings** (`/learn-goodbehavior`) — any non-obvious trap/correction/build-deploy fact, so it isn't
+4. **Review the change** (`/review-goodbehavior`) — verify proves the behavior works; review reads the change itself:
+   every changed file accounted for, findings you can act on, and nothing dropped just because it felt uncertain.
+5. **Record learnings** (`/learn-goodbehavior`) — any non-obvious trap/correction/build-deploy fact, so it isn't
    relearned next session.
-5. **Status** — mark the item done **only with evidence** (`✔`); otherwise "partial/blocked" (`⚠`) and log the blocker.
+6. **Status** — mark the item done **only with evidence** (`✔`); otherwise "partial/blocked" (`⚠`) and log the blocker.
 
 **Gate before the next phase:** loop the phase until *every* item has concrete evidence (or is explicitly backlogged).
 A phase never advances on a `⚠` item. Don't sidetrack — log tangents to the backlog and keep the throughline.
@@ -184,8 +186,8 @@ improvements flow in. Human-in-the-loop on conflicts.
             └───────────────────────────────┬─────────────────────────────-┘
                                              ▼
                          ┌──────────  /gate-build (NOW phase)  ──────────┐
-                         │  build → /verify (live) → /learn → gate        │ ◄─ loop the
-                         │  mark UAT case ✔ ; never advance on ⚠          │     phase
+                         │  build → /verify (live) → /review → /learn    │ ◄─ loop the
+                         │  → gate ; mark UAT case ✔ ; never advance on ⚠ │     phase
                          └───────────────────────┬──────────────────────-┘
                                                  ▼
                                     report honestly → you confirm → done

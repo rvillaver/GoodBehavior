@@ -9,6 +9,7 @@
     ".claude/skills/roadmap-goodbehavior/SKILL.md":    { "from": ".claude/skills/roadmap-goodbehavior/SKILL.md",    "sha256": "" },
     ".claude/skills/gate-build-goodbehavior/SKILL.md": { "from": ".claude/skills/gate-build-goodbehavior/SKILL.md", "sha256": "" },
     ".claude/skills/verify-goodbehavior/SKILL.md":     { "from": ".claude/skills/verify-goodbehavior/SKILL.md",     "sha256": "" },
+    ".claude/skills/review-goodbehavior/SKILL.md":     { "from": ".claude/skills/review-goodbehavior/SKILL.md",     "sha256": "" },
     ".claude/skills/uatplan-goodbehavior/SKILL.md":    { "from": ".claude/skills/uatplan-goodbehavior/SKILL.md",    "sha256": "" },
     ".claude/skills/learn-goodbehavior/SKILL.md":      { "from": ".claude/skills/learn-goodbehavior/SKILL.md",      "sha256": "" },
     ".claude/skills/update-goodbehavior/SKILL.md":     { "from": ".claude/skills/update-goodbehavior/SKILL.md",     "sha256": "" },

@@ -2102,7 +2102,9 @@ def check_segment_words(words, cwd, depth, raw, stdin_bodies=()):
         binary, args = args[0], args[1:]
 
     name = binary.rsplit("/", 1)[-1]
-    if binary in FUNCS or (binary.endswith("()") and binary[:-2] in FUNCS) or binary == "function" or (
+    if binary == "function" and args:
+        return check_segment_words(args[1:], cwd, depth, raw, stdin_bodies)  # `function name <rest>`: check the rest
+    if binary in FUNCS or (binary.endswith("()") and binary[:-2] in FUNCS) or (
             TEST_MODE and re.match(r"(skip|assert_\w+|refute_\w+|bats_\w+|fail)$", binary)):
         return None  # a function defined in this script: its body is checked where it is defined
     if not args and re.search(r"[*?]", binary) and "/" in binary:
@@ -2637,8 +2639,11 @@ def check_command(command, cwd, depth=0, raw=None, test_mode=None):
         command = CASE_PATTERNS.sub(r"\1\2", command)
     raw = raw if raw is not None else command
     command = path_arg_functions(command)
-    # `name(){ body; }` mid-line: check the body as a { ...; } group; calls to `name` are then known (FUNCS)
-    command = re.sub(r"(^|[;&|\n]\s*)(?:function\s+)?[A-Za-z_][\w-]*\s*\(\s*\)\s*\{", r"\1{ ", command)
+    # `name(){ body; }` and `function name { body; }`: check the body as a { ...; } group; calls to `name` are
+    # then known (FUNCS). The keyword form has no parentheses, so both shapes are matched here — a definition the
+    # rewrite misses would reach check_segment_words as an unrecognized word and run unchecked.
+    command = re.sub(r"(^|[;&|\n]\s*)(?:function\s+[A-Za-z_][\w-]*\s*(?:\(\s*\))?"
+                     r"|[A-Za-z_][\w-]*\s*\(\s*\))\s*\{", r"\1{ ", command)
     outer, known = KNOWN, dict(KNOWN)
     outer_funcs = FUNCS
     FUNCS = FUNCS | {a or b for a, b in FUNC_DEF.findall(raw_defs)}
