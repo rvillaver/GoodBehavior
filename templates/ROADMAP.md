@@ -7,6 +7,9 @@ item runs the gated loop (build → verify live → record learnings → gate) a
 
 Sorted by leverage: systemic/cheap/high-visibility first, then foundational, then per-area, then content/data.
 
+**Every item names the objective it serves.** An item that serves none is not a NOW item — it belongs in the
+backlog, including one the user raised mid-flight.
+
 ## Active
 - [ ] [<INITIATIVE>](<INITIATIVE>.md) — NOW: <phase>; checked YYYY-MM-DD against <artifact/command>
 
@@ -20,10 +23,10 @@ Each initiative gets its own `docs/plans/<INITIATIVE>.md`:
 _Status checked YYYY-MM-DD against <artifact/command>: <current build/verify state>._
 
 ## NOW — Phase N
-- [ ] **R1** — <one-line what> · (gap <id>) · P0 · verify: <how you'll prove it live>
+- [ ] **R1** — <one-line what> · serves: <objective> · (gap <id>) · P0 · verify: <how you'll prove it live>
 
 ## NEXT
-- [ ] **R2** — <what> · P1 · verify: <how>
+- [ ] **R2** — <what> · serves: <objective> · P1 · verify: <how>
 
 ## LATER
 

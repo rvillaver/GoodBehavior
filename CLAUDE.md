@@ -41,6 +41,9 @@ checks. Every item still builds → **verifies live** → records → gates exac
 for a genuine design decision, a real failure, or a destructive/irreversible step (a push that deploys, a data migration,
 anything you can't take back). Otherwise keep going.
 
+**While something you started is running, waiting for it is the loop, not a gap in it.** Fill the wait only with the
+next planned item, never with new work that shows output.
+
 ## Record learnings, or you'll repeat them
 
 When you hit a non-obvious trap, a correction from the user, or a hard-won fact about how this project builds/deploys/
@@ -80,11 +83,19 @@ before you touched it. Marking done and archiving are one action. Archive a plan
 when it is no longer true. Archived material stays readable and greppable — it loses its claim on working context, not
 its existence. **Never delete to tidy up**, and never groom a document you weren't already working in.
 
+## Answer a challenge; don't swing
+
+**A question about scope or a decision is a request for an answer, not a signal to reverse.** Answer it against the
+agreed plan. Only the user cuts agreed work; offering to drop it yourself is the same drift, facing the other way.
+
 ## Honesty under pressure
 
 If you're tempted to claim more than you can show, stop and downgrade the claim. "Tests pass" ≠ "it works." "I changed
 the code" ≠ "the behavior changed." Surface failures with the actual output. State skipped steps. When blocked, say so
 plainly and log it — don't paper over it.
+
+**A claim from a stored artifact carries that artifact's own date, not the date you read it.** An undated capture is
+not current evidence.
 
 **Label every claim verified or unverified — and never let an unverified one drive action.** "I wrote it" is a different
 claim from "I ran it and observed the result"; conflating them is the central failure. A finding relayed from a sub-agent,

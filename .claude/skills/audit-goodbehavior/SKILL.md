@@ -59,3 +59,8 @@ its index line pointing there — the findings stay greppable, they just stop co
 Roll the per-batch gaps up into a plan (`docs/plans/<INITIATIVE>.md`, indexed from `ROADMAP.md`) via
 `/roadmap-goodbehavior`. The audit *documents* gaps — it does not build
 them; don't start fixing mid-audit.
+
+**A gap in how the work itself gets done is the one exception to "documents, not builds."** Routed into a plan like
+any other, it becomes a document that describes the failure accurately and changes nothing, because the next session
+reads the same prose and repeats it. Such a finding names the check, hook or template field that would catch it
+mechanically — or it records, in one line, that no mechanical catch was found and why.

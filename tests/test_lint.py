@@ -142,6 +142,15 @@ def main():
         named = [ln.strip() for ln in read(rel).splitlines() if PROVIDER_CODED.search(ln)]
         check(f"{rel}: provider-neutral", not named, f"e.g. {named[0][:90]!r}" if named else "")
 
+    # every roadmap item names the objective it serves: an item serving none is not a NOW item. The
+    # field is what makes that answerable from the document instead of from judgement in the moment.
+    roadmap = read("templates/ROADMAP.md")
+    items = [ln for ln in roadmap.splitlines() if re.match(r"^\s*- \[ \] \*\*R\d+\*\*", ln)]
+    check("ROADMAP template: at least one item pattern", bool(items))
+    missing = [ln.strip()[:60] for ln in items if "serves:" not in ln]
+    check("ROADMAP template: every item pattern names the objective it serves", not missing,
+          f"{len(missing)} without `serves:`, e.g. {missing[0]!r}" if missing else "")
+
     # prose budget: the always-loaded layer is the scarce resource — CLAUDE.md plus every skill's
     # description line (bodies load on demand). A ceiling makes growth a decision, not a drift.
     ALWAYS_LOADED_MAX, SKILL_MAX, SHINGLE = 10_500, 15_000, 12
