@@ -1,0 +1,4 @@
+# Every change needs rvillaver's approval before it can merge.
+# rvillaver bypasses this rule on their own PRs (GitHub forbids self-approval),
+# so this gates everyone else's work, not the owner's.
+* @rvillaver
