@@ -3,6 +3,57 @@
 Every entry here is a unit a downstream project will 3-way-merge via `/update-goodbehavior` — write entries so an
 adopter skimming before an update knows what's coming and why.
 
+## 2026-11-30 — devops guard: a `function` keyword definition no longer hides its body
+
+`function name { ... }` ran unchecked. The guard rewrites a definition into a `{ body; }` group so the body is
+judged where it is defined, but the rewrite required parentheses, so bash's keyword form slipped past it — and a
+segment whose first word was `function` was then treated as nothing to check. Wrapping a command in that form
+skipped the ask, the secret denies and the load-generator rule alike, none of which any answer is meant to lift.
+
+- The rewrite now matches `name() { ... }`, `function name() { ... }` and `function name { ... }`.
+- A segment that still starts with `function` is no longer declared safe: the keyword and the name are dropped and
+  what follows is checked.
+- `test_guard` gains the keyword form beside its parenthesis-form cases — a secret read, a namespace delete, an
+  apply, an instance termination and a load generator. 848 decisions; five of the six new cases fail against the
+  previous file, and the sixth was already covered.
+
+Existing adopters: this is a `guard.py` fix, so the merge brings it in. Until it lands, the keyword form is a hole
+in your copy.
+
+## 2026-11-27 — /review-goodbehavior: read the change, and don't delete findings
+
+The loop verified behavior and never read the change — `/verify-goodbehavior` says so itself ("not by reading the
+diff"), and the only diff review was the devops profile's. A verified behavior can still rest on a race, a contract
+no caller learned about, or a key that went into the history.
+
+- New skill `/review-goodbehavior`, called per item by `/gate-build-goodbehavior` beside verify, or on its own
+  against a diff or pull request. Account for every changed unit (reviewed, or skipped with a concrete reason, with
+  counts); group units by the contract they share, because reviewing an implementation does not cover the schema,
+  config or test that had to change with it; write each finding as where, what's wrong, what happens if it stays,
+  the fix and its cost, the evidence.
+- **Dropping a finding needs proof from the change itself**, on two grounds only: the thing it describes is not in
+  the unit it names, or one line refutes its central claim outright. Data loss and silent behavioral change,
+  concurrency, bounds, an inconsistent contract, credentials and permissions, and an unused input are never
+  dropped, judged before correctness. Unverifiable is not incorrect; low value is not incorrectness. The `✔`/`⚠`
+  rule governs what you may assert, this governs what you may delete.
+- Dimensions default to correctness, security, performance, maintainability and test coverage where the profile
+  names none. `devops.md` keeps its change-review steps and its "Code findings" now points at the skill's format
+  instead of restating it. `/audit-goodbehavior` gains the distinction: audit catalogs what is missing across the
+  whole surface, review examines what just changed.
+- `CLAUDE.md` is unchanged, so an update brings no conflict there.
+- The coverage ledger, the grouping rule and the drop asymmetry are adapted from `alibaba/open-code-review`
+  (Apache-2.0). Its CLI and per-language rule files are not used: the profile layer already decides what matters.
+
+**Housekeeping in the same pass.** Provenance narration is out of the distributed guides: the "probes were run in
+<month> with <tool> <version>" headers and the inline `(tested)` badges are gone, with each badge's observation kept
+as the probe's expected result where it carried one. Version numbers remain only where they change what to run
+(`doctl 1.166 or later`, `gitleaks 8.19 or later`, the Terraform deprecation notes). `/roadmap-goodbehavior`'s
+status-line rule loses its dated incident report and keeps the rule.
+
+Existing adopters: `/update-goodbehavior` reports the new skill as an upstream addition (the merge does not auto-add
+files); copy it in and add its manifest entry, or re-run `install.py` with just that skill in the plan. The guide
+edits merge normally.
+
 ## 2026-10-19 — devops: the project's stack, not ours; the guard judges unknown tools by shape
 
 - The devops profile and its guides no longer push tools: a new section, "The project's stack, not ours", says every

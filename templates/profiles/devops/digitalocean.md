@@ -7,10 +7,9 @@ use-when: the project runs on DigitalOcean; install next to the baseline
 
 Each rule points at its baseline rule (`baseline.md`) and gives the DigitalOcean way to check it. All probes are
 read-only unless marked **(pause point)**: those need the user's yes first, per `devops.md`. Replace `<...>` with
-real values. Every `doctl` command here was checked against doctl 1.166 (command and flags; doctl checks for a
-token before it checks positional arguments, so those were reviewed by eye). Spaces is S3-compatible, so bucket
-probes use the AWS CLI with `--endpoint-url https://<region>.digitaloceanspaces.com`; those were checked against
-AWS CLI 2.36.
+real values. The probes need doctl 1.166 or later: the `secrets` and `monitoring` commands, and `--format` on
+`reserved-ip`, do not exist in older builds. Spaces is S3-compatible, so bucket probes use the AWS
+CLI with `--endpoint-url https://<region>.digitaloceanspaces.com`.
 
 DigitalOcean has fewer built-in controls than the big three: no OIDC federation for the API and no account-wide
 audit log API. Where a rule needs one of those, the guide says what to use instead. It does have a Secrets Manager

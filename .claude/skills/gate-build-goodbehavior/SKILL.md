@@ -17,8 +17,11 @@ item at a time, to the real definition of done.
    **profile** (software driven like a user through UI + backend; a dataset validated on real input; claims re-checked
    against sources; a delivered artifact walked + fact-checked), and capture that profile's evidence. A passing test
    alone is **not** verify.
-4. **Record learnings** — any non-obvious trap, correction, or build/deploy fact → `/learn-goodbehavior`.
-5. **Status** — mark the item done **only with evidence**; otherwise "partial/blocked" + log the blocker to the backlog.
+4. **Review the change** — run `/review-goodbehavior`: verify proves the behavior, review examines the change itself
+   (every changed unit accounted for, and no finding dropped without proof). Its P0s are part of this item, not the
+   next one.
+5. **Record learnings** — any non-obvious trap, correction, or build/deploy fact → `/learn-goodbehavior`.
+6. **Status** — mark the item done **only with evidence**; otherwise "partial/blocked" + log the blocker to the backlog.
 
 ## Gate before the next phase
 Loop-review the phase until **every item has concrete evidence** (or is explicitly deferred to the backlog). Record

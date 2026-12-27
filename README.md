@@ -26,6 +26,7 @@ its files.
 | `/roadmap-goodbehavior` | Rolls gaps into a phased, gated plan + backlog. | skill |
 | `/gate-build-goodbehavior` | Executes one phase: build → verify live → record learnings → gate. | skill |
 | `/verify-goodbehavior` | Exercises the real thing the way its consumer would (per the profile) + captures evidence. Self-contained. | skill |
+| `/review-goodbehavior` | Reviews the change itself — every changed unit accounted for, findings someone can act on, and a finding dropped only when the change proves it wrong. Runs beside verify in the gate. | skill |
 | `/uatplan-goodbehavior` | Builds/maintains a living manual UAT plan — feature map + how to test each + pass/fail checklist. Feeds verify. | skill |
 | `/learn-goodbehavior` | Writes a durable learning to memory (so it's not relearned). | skill |
 | `/update-goodbehavior` | Pulls the latest bundle from its source repo and 3-way-merges it into the local copy, preserving project-local adaptations. | skill |

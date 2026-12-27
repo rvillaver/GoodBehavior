@@ -145,7 +145,7 @@ Cost of probing: Cost Explorer (`aws ce ...`) charges per API request. Run those
   nothing.
 - **rule:** The whole account is scanned against a standard, not only the services this guide names (baseline:
   know the whole attack surface).
-  **probe:** Prowler (open source, read-only API calls; tested with 5.44):
+  **probe:** Prowler (open source, read-only API calls):
   `prowler aws --profile <profile> --region <region> --severity critical high --output-formats csv html`, and for card
   data add `--compliance pci_4.0_aws`. If Security Hub is on, `aws securityhub get-enabled-standards` lists the CIS or
   Foundational Best Practices standard. Every FAIL is a finding or has a written reason.

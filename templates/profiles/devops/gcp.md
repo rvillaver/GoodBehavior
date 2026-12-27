@@ -129,7 +129,7 @@ Before any probe, confirm which account and project you are using, and say it in
   shows `True` for each.
 - **rule:** The whole project is scanned against a standard, not only the services this guide names (baseline: know
   the whole attack surface).
-  **probe:** Prowler (open source, read-only API calls; tested with 5.44), signed in with
+  **probe:** Prowler (open source, read-only API calls), signed in with
   application-default credentials (gcloud auth application-default login):
   `prowler gcp --project-id <project> --severity critical high --output-formats csv html`, and for card data add
   `--compliance pci_4.0_gcp`. Every FAIL is a finding or has a written reason.
