@@ -61,8 +61,12 @@ def plan_files(plan):
         skill_dir = os.path.join(src, ".claude", "skills", skill)
         if not os.path.isdir(skill_dir):
             raise SystemExit(f"error: skill not found in source: {skill}")
-        for root, _, files in os.walk(skill_dir):
+        for root, dirs, files in os.walk(skill_dir):
+            # a skill may ship its own scripts; build artefacts beside them are not part of it
+            dirs[:] = [d for d in dirs if d != "__pycache__"]
             for f in files:
+                if f.endswith((".pyc", ".pyo")):
+                    continue
                 full = os.path.join(root, f)
                 rel = os.path.relpath(full, src)
                 yield rel, rel

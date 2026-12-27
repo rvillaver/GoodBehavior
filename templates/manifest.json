@@ -13,6 +13,10 @@
     ".claude/skills/uatplan-goodbehavior/SKILL.md":    { "from": ".claude/skills/uatplan-goodbehavior/SKILL.md",    "sha256": "" },
     ".claude/skills/learn-goodbehavior/SKILL.md":      { "from": ".claude/skills/learn-goodbehavior/SKILL.md",      "sha256": "" },
     ".claude/skills/update-goodbehavior/SKILL.md":     { "from": ".claude/skills/update-goodbehavior/SKILL.md",     "sha256": "" },
+    ".claude/skills/write-goodbehavior/SKILL.md":      { "from": ".claude/skills/write-goodbehavior/SKILL.md",      "sha256": "" },
+    ".claude/skills/write-goodbehavior/scripts/patterns.py":    { "from": ".claude/skills/write-goodbehavior/scripts/patterns.py",    "sha256": "" },
+    ".claude/skills/write-goodbehavior/scripts/fingerprint.py": { "from": ".claude/skills/write-goodbehavior/scripts/fingerprint.py", "sha256": "" },
+    ".claude/skills/write-goodbehavior/scripts/ste.py":         { "from": ".claude/skills/write-goodbehavior/scripts/ste.py",         "sha256": "" },
     ".claude/hooks/done-gate.py":                      { "from": ".claude/hooks/done-gate.py",                      "sha256": "" },
     ".claude/goodbehavior/profiles/development.md":    { "from": "templates/profiles/development.md",               "sha256": "" }
   }

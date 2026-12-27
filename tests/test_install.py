@@ -124,6 +124,33 @@ def main():
         check("guard.py installed as-is (no .md added)",
               os.path.isfile(g) and sha256(g) == sha256(os.path.join(ROOT, "templates/profiles/devops/guard.py")))
 
+    # a skill may ship .py scripts; compiled artefacts beside them must not be installed
+    src_skill = os.path.join(ROOT, ".claude", "skills", "write-goodbehavior")
+    if os.path.isdir(src_skill):
+        cache = os.path.join(src_skill, "scripts", "__pycache__")
+        os.makedirs(cache, exist_ok=True)
+        stray = os.path.join(cache, "ste.cpython-999.pyc")
+        with open(stray, "w") as fh:
+            fh.write("x")
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                tgt = os.path.join(d, "proj")
+                os.makedirs(tgt)
+                pf = os.path.join(d, "plan.json")
+                with open(pf, "w") as fh:
+                    json.dump({"source": ROOT, "target": tgt, "skills": ["write-goodbehavior"],
+                               "profiles": [], "templates": {}, "hook": False}, fh)
+                subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "install.py"),
+                                "--plan", pf], capture_output=True)
+                leaked = [os.path.join(r, f) for r, _, fs in os.walk(tgt) for f in fs
+                          if f.endswith(".pyc") or "__pycache__" in r]
+                check("install: a skill's compiled artefacts are not installed", not leaked,
+                      str([os.path.relpath(x, tgt) for x in leaked[:2]]))
+        finally:
+            os.remove(stray)
+            if os.path.isdir(cache) and not os.listdir(cache):
+                os.rmdir(cache)
+
     print(f"test_install: {'FAILED: ' + '; '.join(failures) if failures else 'all passed'}")
     return 1 if failures else 0
 
