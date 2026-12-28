@@ -11,7 +11,7 @@ and the distributed files carry no provenance narration (when a probe was run, w
 Working set: a working document must not be mostly finished work — the bundle's own archiving rule,
 enforced instead of merely stated."""
 import subprocess
-import json, os, py_compile, re, sys, tempfile
+import hashlib, json, os, py_compile, re, sys, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PROFILES = ("development", "analysis", "research", "creative", "devops")
@@ -150,6 +150,18 @@ def main():
     missing = [ln.strip()[:60] for ln in items if "serves:" not in ln]
     check("ROADMAP template: every item pattern names the objective it serves", not missing,
           f"{len(missing)} without `serves:`, e.g. {missing[0]!r}" if missing else "")
+
+    # the chat-agent port is a SEPARATE document, not a copy: it paraphrases the principles for an
+    # assistant with no filesystem, hooks or skills, so nothing can prove the two agree (zero shared
+    # 12-word runs). This only guarantees the question is asked in the change that moves CLAUDE.md.
+    ported_rel = "chat-agents/ported-from.json"
+    if os.path.isfile(os.path.join(ROOT, ported_rel)):
+        rec = json.loads(read(ported_rel))
+        actual = hashlib.sha256(open(os.path.join(ROOT, "CLAUDE.md"), "rb").read()).hexdigest()
+        check("chat-agent port: reconciled against the current CLAUDE.md",
+              rec.get("sha256") == actual,
+              f"CLAUDE.md moved — re-read chat-agents/goodbehavior.md for what it now has to carry, "
+              f"then set {ported_rel} sha256 to {actual}")
 
     # prose budget: the always-loaded layer is the scarce resource — CLAUDE.md plus every skill's
     # description line (bodies load on demand). A ceiling makes growth a decision, not a drift.

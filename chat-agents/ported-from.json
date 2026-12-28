@@ -1,0 +1,6 @@
+{
+  "_comment": "The chat-agent port of the operating principles is a SEPARATE document, not a copy of CLAUDE.md. It paraphrases them for an assistant with no filesystem, hooks or skills, and it carries sections CLAUDE.md does not. Because the wording is deliberately different, no automated check can prove the two agree -- there are zero shared 12-word runs between them. This file records the CLAUDE.md that the port was last reconciled against, so test_lint fails the moment CLAUDE.md moves and the question 'does the port still carry this?' gets asked in the same change that moves it. KNOWN LIMIT: bumping the hash without reading the port satisfies the check and proves nothing. It forces the question, not the answer.",
+  "source": "CLAUDE.md",
+  "port": "chat-agents/goodbehavior.md",
+  "sha256": "b4521af620fc0dac64ce1c3a1d46a101757d1ee327cf2bc597448c74789fc429"
+}
